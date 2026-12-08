@@ -188,6 +188,7 @@ public class CreatePaymentIntent {
 		    post = new PostMethod(webServiceURL + subURL);
 		    post.setRequestHeader("x-api-key", apiKey);
 		    post.setRequestHeader("x-app-key", appKey);
+		    post.setRequestHeader("x-version", "2.1");
 		    post.setRequestHeader("Origin", crossOriginURL);
 		    post.setRequestHeader("Content-Type", MediaType.APPLICATION_JSON);
 		    post.setRequestHeader("User-Agent", userAgentKey);

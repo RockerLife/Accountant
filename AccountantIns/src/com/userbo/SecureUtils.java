@@ -12,7 +12,6 @@ import javax.servlet.http.HttpSession;
 
 import com.osi.ws.client.objects.Privileges;
 import com.osi.ws.client.objects.QuestionAnswers;
-import com.osi.ws.client.objects.SecureOneWSSoap11BindingStub;
 import com.osi.ws.client.objects.UserDetails;
 import com.osi.ws.client.objects.UserRole;
 import com.util.Context;
@@ -27,12 +26,12 @@ public class SecureUtils {
 
             String endPointUrl = null;
             endPointUrl = SystemProperties.getInstance().getString(
-                      "appl." + ctx.getProject() + ".webserviceurl.SecureOne");
+                      "appl." + ctx.getProject() + ".webserviceurl.SecureOneRest");
 
             if (endPointUrl == null)
                  return;
 
-            SecureOneWSSoap11BindingStub bindingStub = new SecureOneWSSoap11BindingStub();
+            SecureOneRestClient bindingStub = new SecureOneRestClient();
              bindingStub._setProperty(bindingStub.ENDPOINT_ADDRESS_PROPERTY,
                       endPointUrl);
 
@@ -110,7 +109,7 @@ public class SecureUtils {
 
 			String endPointUrl = null;
 			endPointUrl = SystemProperties.getInstance().getString(
-					"appl." + ctx.getProject() + ".webserviceurl.SecureOne");
+					"appl." + ctx.getProject() + ".webserviceurl.SecureOneRest");
 
 			if (endPointUrl == null)
 				return;
@@ -121,12 +120,12 @@ public class SecureUtils {
 			logger.debug(ctx.get("firstname").toString());
 			logger.debug(ctx.get("lastname").toString());
 			logger.debug(ctx.get("WorkPhone").toString());
-			logger.debug(ctx.get("PassWord").toString());
+			
 			logger.debug(ctx.get("ChallengeQuesID").toString());
-			logger.debug(ctx.get("ChallengeAns1").toString());
+			
 			logger.debug("-------End----------------------------- ");
 
-			SecureOneWSSoap11BindingStub bindingStub = new SecureOneWSSoap11BindingStub();
+			SecureOneRestClient bindingStub = new SecureOneRestClient();
 			bindingStub._setProperty(bindingStub.ENDPOINT_ADDRESS_PROPERTY,
 					endPointUrl);
 
@@ -206,15 +205,15 @@ public class SecureUtils {
 			
 			String endPointUrl = null;
 			endPointUrl = SystemProperties.getInstance().getString(
-					"appl." + ctx.getProject() + ".webserviceurl.SecureOne");
+					"appl." + ctx.getProject() + ".webserviceurl.SecureOneRest");
 
 			if (endPointUrl == null)
 				return;
 
 			logger.debug("Going to validate user ---");
 
-			//SecureOneWSSoap11BindingStub bindingStub = null;
-			SecureOneWSSoap11BindingStub bindingStub = new SecureOneWSSoap11BindingStub();
+			//SecureOneRestClient bindingStub = null;
+			SecureOneRestClient bindingStub = new SecureOneRestClient();
 			bindingStub._setProperty(bindingStub.ENDPOINT_ADDRESS_PROPERTY,
 					endPointUrl);
 
@@ -393,15 +392,15 @@ public class SecureUtils {
 
 			String endPointUrl = null;
 			endPointUrl = SystemProperties.getInstance().getString(
-					"appl." + ctx.getProject() + ".webserviceurl.SecureOne");
+					"appl." + ctx.getProject() + ".webserviceurl.SecureOneRest");
 
 			if (endPointUrl == null)
 				return;
 
 			logger.debug("Going to get privilage ---");
 
-//			SecureOneWSSoap11BindingStub bindingStub = null;			
-			SecureOneWSSoap11BindingStub bindingStub = new SecureOneWSSoap11BindingStub();
+//			SecureOneRestClient bindingStub = null;			
+			SecureOneRestClient bindingStub = new SecureOneRestClient();
 			bindingStub._setProperty(bindingStub.ENDPOINT_ADDRESS_PROPERTY,
 					endPointUrl);
 
@@ -466,14 +465,14 @@ public class SecureUtils {
 //			String username = null;
 //			String password = null;
 //			endPointUrl = SystemProperties.getInstance().getString(
-//					"appl." + ctx.getProject() + ".webserviceurl.SecureOne");
+//					"appl." + ctx.getProject() + ".webserviceurl.SecureOneRest");
 //
 //			if (endPointUrl == null)
 //				return;
 //
 //			logger.debug("Going to get privilage ---");
 //
-//			SecureOneWSSoap11BindingStub bindingStub = new SecureOneWSSoap11BindingStub();
+//			SecureOneRestClient bindingStub = new SecureOneRestClient();
 //			bindingStub._setProperty(bindingStub.ENDPOINT_ADDRESS_PROPERTY,
 //					endPointUrl);
 //			
@@ -579,7 +578,7 @@ public class SecureUtils {
 			
 			
 			endPointUrl = SystemProperties.getInstance().getString(
-					"appl." + ctx.getProject() + ".webserviceurl.SecureOne");
+					"appl." + ctx.getProject() + ".webserviceurl.SecureOneRest");
 			
 
 			if (endPointUrl == null)
@@ -587,7 +586,7 @@ public class SecureUtils {
 
 			logger.debug("Going to change password ---");
 
-			SecureOneWSSoap11BindingStub bindingStub = new SecureOneWSSoap11BindingStub();
+			SecureOneRestClient bindingStub = new SecureOneRestClient();
 			bindingStub._setProperty(bindingStub.ENDPOINT_ADDRESS_PROPERTY,
 					endPointUrl);
 
@@ -621,14 +620,14 @@ public class SecureUtils {
 
 			String endPointUrl = null;
 			endPointUrl = SystemProperties.getInstance().getString(
-					"appl." + ctx.getProject() + ".webserviceurl.SecureOne");
+					"appl." + ctx.getProject() + ".webserviceurl.SecureOneRest");
 
 			if (endPointUrl == null)
 				return;
 
 			logger.debug("Going to get security data ---");
 
-			SecureOneWSSoap11BindingStub bindingStub = new SecureOneWSSoap11BindingStub();
+			SecureOneRestClient bindingStub = new SecureOneRestClient();
 			bindingStub._setProperty(bindingStub.ENDPOINT_ADDRESS_PROPERTY,
 					endPointUrl);
 
@@ -671,14 +670,14 @@ public class SecureUtils {
 
 			String endPointUrl = null;
 			endPointUrl = SystemProperties.getInstance().getString(
-					"appl." + ctx.getProject() + ".webserviceurl.SecureOne");
+					"appl." + ctx.getProject() + ".webserviceurl.SecureOneRest");
 
 			if (endPointUrl == null)
 				return;
 
 			logger.debug("Going to validate AccountEmail ---");
 
-			SecureOneWSSoap11BindingStub bindingStub = new SecureOneWSSoap11BindingStub();
+			SecureOneRestClient bindingStub = new SecureOneRestClient();
 			bindingStub._setProperty(bindingStub.ENDPOINT_ADDRESS_PROPERTY,
 					endPointUrl);
 
@@ -743,14 +742,14 @@ public class SecureUtils {
 			String username = null;
 			String password = null;
 			endPointUrl = SystemProperties.getInstance().getString(
-					"appl." + ctx.getProject() + ".webserviceurl.SecureOne");
+					"appl." + ctx.getProject() + ".webserviceurl.SecureOneRest");
 
 			if (endPointUrl == null)
 				return;
 
 			logger.debug("Going to reset password ---");
 
-			SecureOneWSSoap11BindingStub bindingStub = new SecureOneWSSoap11BindingStub();
+			SecureOneRestClient bindingStub = new SecureOneRestClient();
 			bindingStub._setProperty(bindingStub.ENDPOINT_ADDRESS_PROPERTY,
 					endPointUrl);
 
@@ -786,12 +785,12 @@ public class SecureUtils {
 			ctx.remove("IsResetPassword");
 			ctx.remove("AccountEmail_Secure");
 			String endPointUrl = SystemProperties.getInstance().getString(
-					"appl." + ctx.getProject() + ".webserviceurl.SecureOne");
+					"appl." + ctx.getProject() + ".webserviceurl.SecureOneRest");
 
 			if (endPointUrl == null)
 				return;
 
-			SecureOneWSSoap11BindingStub bindingStub = new SecureOneWSSoap11BindingStub();
+			SecureOneRestClient bindingStub = new SecureOneRestClient();
 			bindingStub._setProperty(bindingStub.ENDPOINT_ADDRESS_PROPERTY,
 					endPointUrl);
 			

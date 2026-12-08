@@ -335,7 +335,7 @@ public abstract class ComponentProcessServlet extends HttpServlet{
 					return;
 				}
 				
-//				  if("accountrep".equals(action)){ ctx.put("IS_SESSION_NEW", "Y"); }
+				  if("accountrep".equals(action)){ ctx.put("IS_SESSION_NEW", "Y"); }
 				 
 				/*if(action == null || (!"ManageIndex".equals(action) && !"userRoles".equals(action) && !"TestWebService".equals(action)
 						&& !"JitWSTestHarness".equals(action)  && !"payment".equals(action) && !"bgOneWSTestHarness".equals(action))){

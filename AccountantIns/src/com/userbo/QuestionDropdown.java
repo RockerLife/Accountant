@@ -11,7 +11,6 @@ import java.util.Map;
 
 import com.manage.managemetadata.metadata.IDropDown;
 import com.osi.ws.client.objects.Questions;
-import com.osi.ws.client.objects.SecureOneWSSoap11BindingStub;
 import com.util.IContext;
 import com.util.InetLogger;
 import com.util.SystemProperties;
@@ -27,14 +26,14 @@ public class QuestionDropdown implements IDropDown
 		try{
 				
 			String endPointUrl = null;		
-			endPointUrl = SystemProperties.getInstance().getString("appl."+ctx.getProject()+".webserviceurl.SecureOne");
+			endPointUrl = SystemProperties.getInstance().getString("appl."+ctx.getProject()+".webserviceurl.SecureOneRest");
 						
 			if(endPointUrl == null)
 				return null;		
 			
 			logger.debug("Going to get questions ---");
 			
-			SecureOneWSSoap11BindingStub bindingStub = new SecureOneWSSoap11BindingStub();
+			SecureOneRestClient bindingStub = new SecureOneRestClient();
 			bindingStub._setProperty(bindingStub.ENDPOINT_ADDRESS_PROPERTY, endPointUrl);
 			
 			Questions[] questions = bindingStub.getAllQuestions("");
